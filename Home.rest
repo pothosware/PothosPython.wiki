@@ -21,8 +21,8 @@ Python block API
 
 The Python API for creating Blocks is almost identical to the C++ API.
 
-* For more detail about a particular API feature, visit the `Blocks coding guide`_.
-* For more example of using the Pythonic Block API see this project's `test blocks module`_.
+* For more details about a particular API feature, visit the `Blocks coding guide`_.
+* For Python examples of the Block API, see this project's `test blocks module`_.
 
   * The test blocks demonstrate stream buffers, signals, slots, labels, and messages.
 
