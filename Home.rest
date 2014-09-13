@@ -21,8 +21,11 @@ A simple example
 
 The Python API for creating Blocks is almost identical to the C++ API.
 For more detail about a particular API feature, visit the `Blocks coding guide`_.
+For more example of using the Pythonic Block API (signals, slots, labels, messages)
+see this project's `test blocks module`_.
 
 .. _`Blocks coding guide`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide
+.. _`test blocks module`: https://github.com/pothosware/pothos/tree/master/pothos-python/TestBlocks
 
 A simple adder block (MyAdder.py):
 ::
@@ -80,11 +83,11 @@ The build script for the block (CMakeLists.txt):
     project(MyBlocks)
     enable_language(CXX)
 
-    if (NOT POTHOS_PYTHON_MODULE_PATH)
-        set(POTHOS_PYTHON_MODULE_PATH "${CMAKE_INSTALL_PREFIX}/share/Pothos/cmake/Modules")
+    if (NOT POTHOS_MODULE_PATH)
+        set(POTHOS_MODULE_PATH "${CMAKE_INSTALL_PREFIX}/share/Pothos/cmake/Modules")
     endif()
 
-    include(${POTHOS_PYTHON_MODULE_PATH}/PothosPythonUtil.cmake)
+    include(${POTHOS_MODULE_PATH}/PothosPythonUtil.cmake)
 
     ########################################################################
     ## Build and install
