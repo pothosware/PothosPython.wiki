@@ -22,12 +22,12 @@ Python block API
 The Python API for creating Blocks is almost identical to the C++ API.
 
 * For more details about a particular API feature, visit the `Blocks coding guide`_.
-* For Python examples of the Block API, see this project's `test blocks module`_.
+* For Python examples of the Block API, see this project's `Test blocks module`_.
 
   * The test blocks demonstrate stream buffers, signals, slots, labels, and messages.
 
 .. _`Blocks coding guide`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide
-.. _`test blocks module`: https://github.com/pothosware/pothos/tree/master/pothos-python/TestBlocks
+.. _`Test blocks module`: https://github.com/pothosware/pothos/tree/master/pothos-python/TestBlocks
 
 ==========================================
 A simple example
