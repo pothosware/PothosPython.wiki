@@ -16,16 +16,26 @@ Requirements
 * Numpy to support array math in custom Blocks
 
 ==========================================
-A simple example
+Python block API
 ==========================================
 
 The Python API for creating Blocks is almost identical to the C++ API.
-For more detail about a particular API feature, visit the `Blocks coding guide`_.
-For more example of using the Pythonic Block API (signals, slots, labels, messages)
-see this project's `test blocks module`_.
+
+* For more detail about a particular API feature, visit the `Blocks coding guide`_.
+* For more example of using the Pythonic Block API see this project's `test blocks module`_.
+
+  * The test blocks demonstrate stream buffers, signals, slots, labels, and messages.
 
 .. _`Blocks coding guide`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide
 .. _`test blocks module`: https://github.com/pothosware/pothos/tree/master/pothos-python/TestBlocks
+
+==========================================
+A simple example
+==========================================
+The following example shows how to make a simple project (3 files)
+that builds and installs a block written in Python.
+The block will be accessable through the Pothos block registry
+and available in the graphical design tool.
 
 A simple adder block (MyAdder.py):
 ::
