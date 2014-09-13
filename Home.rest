@@ -73,6 +73,11 @@ A simple adder block (MyAdder.py):
             inPort1.consume(n)
             outPort.produce(n)
 
+Make this directory into a module (__init__.py):
+::
+
+    from . MyAdder import Adder
+
 The build script for the block (CMakeLists.txt):
 ::
 
@@ -95,9 +100,10 @@ The build script for the block (CMakeLists.txt):
     POTHOS_PYTHON_UTIL(
         TARGET MyAdderBlock
         SOURCES
+            __init__.py
             MyAdder.py
         FACTORIES
-            "/my_package/adder:MyPackage.MyAdder.Adder"
+            "/my_package/adder:MyPackage.Adder"
         DESTINATION MyPackage
         ENABLE_DOCS
     )
