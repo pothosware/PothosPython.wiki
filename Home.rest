@@ -1,0 +1,100 @@
+==========================================
+Python support for Pothos
+==========================================
+
+This module offers support for:
+
+* Calling into Python from the Pothos Proxy API
+* Calling into the Pothos Proxy API from Python
+* Pythonic wrappers for making Blocks in Python
+
+==========================================
+Requirements
+==========================================
+
+* Python development environment (version 2.7 and up)
+* Numpy to support array math in custom Blocks
+
+==========================================
+A simple example
+==========================================
+
+The Python API for creating Blocks is almost identical to the C++ API.
+For more detail about a particular API feature, visit the `Blocks coding guide`_.
+
+.. _`Blocks coding guide`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide
+
+A simple adder block (MyAdder.py):
+::
+
+    import Pothos
+
+    """/*
+    |PothosDoc My Adder
+
+    Add two input streams, produce an output stream.
+
+    |category /Math
+
+    |param dtype[Data Type] The input and output data type.
+    |default "float32"
+    |widget StringEntry()
+
+    |factory /my_package/adder(dtype)
+    */"""
+    class Adder(Pothos.Block):
+        def __init__(self, dtype):
+            Pothos.Block.__init__(self)
+            self.setupInput(0, dtype)
+            self.setupOutput(0, dtype)
+
+        def work(self):
+            #how many elements to process?
+            n = self.workInfo().minElements
+
+            #grab the input and output ports
+            inPort0 = self.input(0)
+            inPort1 = self.input(1)
+            outPort = self.output(0)
+
+            #grab the input and output buffers
+            in0 = inPort0.buffer()
+            in1 = inPort1.buffer()
+            out = outPort.buffer()
+
+            #perform arithmetic
+            out[:n] = in0[:n] + in1[:n]
+
+            #produce and consume elements
+            inPort0.consume(n)
+            inPort1.consume(n)
+            outPort.produce(n)
+
+The build script for the block (CMakeLists.txt):
+::
+
+    ########################################################################
+    # Project setup
+    ########################################################################
+    cmake_minimum_required(VERSION 2.8.9)
+    project(MyBlocks)
+    enable_language(CXX)
+
+    if (NOT POTHOS_PYTHON_MODULE_PATH)
+        set(POTHOS_PYTHON_MODULE_PATH "${CMAKE_INSTALL_PREFIX}/share/Pothos/cmake/Modules")
+    endif()
+
+    include(${POTHOS_PYTHON_MODULE_PATH}/PothosPythonUtil.cmake)
+
+    ########################################################################
+    ## Build and install
+    ########################################################################
+    POTHOS_PYTHON_UTIL(
+        TARGET MyAdderBlock
+        SOURCES
+            MyAdder.py
+        FACTORIES
+            "/my_package/adder:MyPackage.MyAdder.Adder"
+        DESTINATION MyPackage
+        ENABLE_DOCS
+    )
