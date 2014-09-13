@@ -27,7 +27,7 @@ The Python API for creating Blocks is almost identical to the C++ API.
   * The test blocks demonstrate stream buffers, signals, slots, labels, and messages.
 
 .. _`Blocks coding guide`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide
-.. _`Test blocks module`: https://github.com/pothosware/pothos/tree/master/pothos-python/TestBlocks
+.. _`Test blocks module`: https://github.com/pothosware/pothos-python/tree/master/TestBlocks
 
 ==========================================
 A simple example
