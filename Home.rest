@@ -1,12 +1,16 @@
 ==========================================
-Python support for Pothos
+Pothos Python toolkit
 ==========================================
 
-This module offers support for:
+The Pothos Python toolkit is a component of the `Pothos data-flow framework`_.
+This toolkit brings Python language support to the Pothos ecosystem, 
+with support for:
 
 * Calling into Python from the Pothos Proxy API
 * Calling into the Pothos Proxy API from Python
 * Pythonic wrappers for making Blocks in Python
+
+.. _`Pothos data-flow framework`: https://github.com/pothosware/pothos/wiki
 
 ==========================================
 Requirements
