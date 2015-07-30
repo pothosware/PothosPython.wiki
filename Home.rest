@@ -38,7 +38,7 @@ A simple example
 ==========================================
 The following example shows how to make a simple project (3 files)
 that builds and installs a block written in Python.
-The block will be accessable through the Pothos block registry
+The block will be accessible through the Pothos block registry
 and available in the graphical design tool.
 
 A simple adder block (MyAdder.py):
@@ -118,3 +118,5 @@ The build script for the block (CMakeLists.txt):
         DESTINATION MyPackage
         ENABLE_DOCS
     )
+
+* **Finally**, follow the regular build and install instructions from the Coding Guide to make this new block available to the framework: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide#building-and-installing
