@@ -119,4 +119,4 @@ The build script for the block (CMakeLists.txt):
         ENABLE_DOCS
     )
 
-* **Finally**, follow the regular build and install instructions from the Coding Guide to make this new block available to the framework: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide#building-and-installing
+* **Finally**, follow the regular build and install instructions from the Coding Guide to make this new block available to the framework: https://github.com/pothosware/pothos/wiki/BlocksCodingGuide#building-and-installing
