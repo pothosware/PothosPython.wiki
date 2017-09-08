@@ -1,1 +1,1 @@
-![wide logo](https://raw.githubusercontent.com/wiki/pothosware/pothos-python/images/pothos_plus_python.png)
+![wide logo](https://raw.githubusercontent.com/wiki/pothosware/PothosPython/images/pothos_plus_python.png)

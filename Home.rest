@@ -10,7 +10,7 @@ with support for:
 * Calling into the Pothos Proxy API from Python
 * Pythonic wrappers for making Blocks in Python
 
-.. _`Pothos data-flow framework`: https://github.com/pothosware/pothos/wiki
+.. _`Pothos data-flow framework`: https://github.com/pothosware/PothosCore/wiki
 
 ==========================================
 Requirements
@@ -31,7 +31,7 @@ The Python API for creating Blocks is almost identical to the C++ API.
   * The test blocks demonstrate stream buffers, signals, slots, labels, and messages.
 
 .. _`Blocks coding guide`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide
-.. _`Test blocks module`: https://github.com/pothosware/pothos-python/tree/master/TestBlocks
+.. _`Test blocks module`: https://github.com/pothosware/PothosPython/tree/master/TestBlocks
 
 ==========================================
 A simple example
@@ -121,4 +121,4 @@ The build script for the block (CMakeLists.txt):
         ENABLE_DOCS
     )
 
-* **Finally**, follow the regular build and install instructions from the Coding Guide to make this new block available to the framework: https://github.com/pothosware/pothos/wiki/BlocksCodingGuide#building-and-installing
+* **Finally**, follow the regular build and install instructions from the Coding Guide to make this new block available to the framework: https://github.com/pothosware/PothosCore/wiki/BlocksCodingGuide#building-and-installing
